@@ -1,0 +1,49 @@
+class Create3DGameBoard {
+    public static String create3DGameBoard(int levels, int rows, int cols) {
+        // Проверка допустимых размеров
+        if (levels <= 0 || rows <= 0 || cols <= 0) {
+            return "";
+        }
+        
+        // Создание и заполнение 3D массива
+        int[][][] board = new int[levels][rows][cols];
+        
+        // Заполнение массива рассчитанными значениями
+        for (int l = 0; l < levels; l++) {
+            for (int r = 0; r < rows; r++) {
+                for (int c = 0; c < cols; c++) {
+                    // Базовое значение: (level + 1) + (row + 1) + (col + 1)
+                    int baseValue = (l + 1) + (r + 1) + (c + 1);
+                    
+                    // Проверка: находится ли ячейка на границе
+                    boolean isOnEdge = (l == 0 || l == levels - 1) ||
+                                       (r == 0 || r == rows - 1) ||
+                                       (c == 0 || c == cols - 1);
+                    
+                    // Если на границе — умножаем на 10, иначе оставляем как есть
+                    if (isOnEdge) {
+                        board[l][r][c] = baseValue * 10;
+                    } else {
+                        board[l][r][c] = baseValue;
+                    }
+                }
+            }
+        }
+        
+        // Создание выходной строки
+        String result = "";
+        for (int l = 0; l < levels; l++) {
+            result += "Level " + l + ":\n";
+            for (int r = 0; r < rows; r++) {
+                for (int c = 0; c < cols; c++) {
+                    result += board[l][r][c];
+                    if (c < cols - 1) result += " ";
+                }
+                result += "\n";
+            }
+            if (l < levels - 1) result += "\n";
+        }
+        
+        return result;
+    }
+}
